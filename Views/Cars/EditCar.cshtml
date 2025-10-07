@@ -1,0 +1,57 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+
+@model Car
+
+<form class=" p-a-1" asp-action="EditCar" metod="post" enctype="multipart/form-data">
+    <div class=" from-row">
+        <div class="from-group col-md-6">
+            <input type ="hidden" class="from-control d-none" asp-for="CarName" />
+        </div>
+        <div class="from-group col-md-6">
+            <label asp-for="CarName">Название</label>
+            <input class="from-control" asp-for="CarName" />
+        </div>
+        <div class="from-group col-md-6">
+            <label asp-for="ShortDescription">Краткое описсание</label>
+            <input class="from-control" asp-for="ShortDescription" />
+        </div>
+    </div>
+    <div class=" form-group">
+        <label asp-for="LongDescription">Полное описание</label>
+        <textarea class="form-control" rows="3" asp-for="LongDescription"></textarea>
+    </div>
+
+    <div class=" from-row">
+        <div class="fromgroup col-md-6">
+            <label asp-for="Price">Цена</label>
+            <input class="from-control" asp-for="Price" />
+        </div>
+        <div class="fromgroup col-md-6">
+            <label asp-for="CategoryId">Категория</label>
+            <input class="from-control" asp-for="CategoryId" />
+        </div>
+    </div>
+    <div class=" from-group">
+        <div class="from-check col-md-5">
+            <label asp-for="IsFavourite">
+                <input asp-for="IsFavourite" class=" from-check-input" type="checkbox" />
+                Добавить на главной странице
+            </label>
+        </div>
+        <div class="from-check col-md-5">
+            <label asp-for="Available">
+                <input asp-for="Available" class=" from-check-input" type="checkbox" />
+                Товар доступен  для заказа
+            </label>
+        </div>
+    </div>
+    <div class="from-group">
+        <label asp-for="Img">Картинка</label>
+        <input asp-for="Img" type="file" name="uploadedFile" /> <br />
+    </div>
+    <button type="submit" class="btn-primary">Сохранить</button>
+</form>
